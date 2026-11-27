@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنك أسئلة مباراة التعليم الابتدائي</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f6f2;--card:#fff;--tx:#1f2328;--mut:#6b7280;--bd:#d9d6cc;--ac:#0f6e56;--ok:#dff3e7;--okb:#2a9d62;--ko:#fbe4e2;--kob:#d64545}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--card:#22252a;--tx:#e8e6e1;--mut:#9aa0a8;--bd:#3a3e45;--ac:#4cc9a0;--ok:#173a2a;--okb:#3fb87a;--ko:#40201f;--kob:#e0605d}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:4px 0 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:10px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{display:flex;justify-content:space-between;color:var(--mut);margin:10px 0;font-size:.95rem}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.q p{margin:0 0 8px;font-weight:600}
+.o{display:block;width:100%;text-align:start;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;font:inherit}
+.o.ok{background:var(--ok);border-color:var(--okb)}.o.ko{background:var(--ko);border-color:var(--kob)}
+.e{margin-top:8px;font-size:.93rem;color:var(--mut);border-inline-start:3px solid var(--ac);padding-inline-start:10px}
+.fr{direction:ltr;text-align:left}.fr .o{text-align:left}.fr .e{border-inline-start:0;border-left:3px solid var(--ac);padding-left:10px}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--bd);padding:6px;text-align:center}
+.act{display:flex;gap:8px;margin:10px 0}.act button{border:1px solid var(--ac);background:none;color:var(--ac);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+</style></head><body><main>
+<h1>بنك أسئلة الديداكتيك · التعليم الابتدائي مزدوج (Français–العربية)</h1>
+<div class="tabs" id="tabs"></div><div class="bar"><span id="prog"></span><span id="score"></span></div>
+<div class="act"><button id="b1">جدول الإجابات</button><button id="b2">إعادة القسم</button></div>
+<div id="ans" hidden></div><div id="list"></div></main>
+<script>
+const L="ABCD";
+const S=[
+{n:"ديداكتيك العربية",fr:0,q:[
+["انطلق المدرس في حصة قراءة من عنوان النص وصورته ليطرح أسئلة حول مضمونه. ما الوظيفة الديداكتيكية لهذه الخطوة؟",["تقويم نهائي للفهم","تنشيط المعارف السابقة وبناء فرضيات المعنى","التدريب على الإعراب","تصحيح النطق"],1,"التعامل مع العتبات يهيئ لبناء المعنى ويستثمر تمثلات المتعلمين قبل القراءة."],
+["أي إجراء أنسب لمعالجة خطأ متكرر في التمييز بين التاء المربوطة والمفتوحة؟",["نسخ الكلمة عشر مرات","خفض نقطة الإملاء","تشخيص مصدر الخطأ ثم أنشطة تمييز وتصنيف وتوظيف في جمل","تأجيل المعالجة إلى نهاية السنة"],2,"المعالجة الفعالة تنطلق من تشخيص الخطأ وتنوع الأنشطة، لا من التكرار الآلي."],
+["ما المسار الأنسب في درس التراكيب وفق المقاربة بالكفايات؟",["ملاحظة أمثلة من النص، استنتاج القاعدة، ثم التطبيق","تقديم القاعدة جاهزة ثم حفظها","تمارين مباشرة دون أمثلة","نقل القاعدة من السبورة"],0,"المنهج الاستقرائي يجعل المتعلم يبني القاعدة بنفسه."],
+["أي نشاط ينمي التعبير الكتابي بشكل أنسب؟",["نسخ فقرة من الكتاب","إملاء نص","حفظ تلخيص جاهز","إنتاج نص قصير في وضعية تواصلية لها غرض ومخاطب"],3,"الوضعية التواصلية الدالة تُوظف الموارد في إنتاج حقيقي."],
+["يتميز التقويم التكويني بكونه:",["يُنجز في نهاية السنة للانتقال","يتم أثناء التعلم لتعديل المسار وتوجيه الدعم","يقتصر على المنح بالنقط","يعتمد على الامتحان الموحد"],1,"وظيفته تنظيم التعلم وتعديله وليس الحكم النهائي."],
+["متعلم يقرأ كلمة كلمة ببطء ويخطئ في الحروف المتشابهة رسما. أول إجراء مهني مناسب؟",["توبيخه لتحفيزه","إرجاعه إلى مستوى أدنى","تشخيص الصعوبة بشبكة ملاحظة ثم وضع دعم فردي","تجاهل الأمر"],2,"التشخيص يسبق الدعم لتحديد طبيعة الصعوبة."],
+["ما الغاية من ترتيب مراحل القراءة (تمهيد، قراءة صامتة، فهم، قراءة جهرية)؟",["الانتقال من بناء المعنى إلى إتقان الأداء","تقليص زمن الحصة","تسهيل التنقيط","ضبط الانضباط"],0,"يُبنى الفهم أولا ثم يُجود الأداء الصوتي."],
+["أي صياغة تمثل هدفا تعلميا قابلا للقياس؟",["أن يحب المتعلم القراءة","أن يفهم النص","أن يتحسن مستواه","أن يستخرج المتعلم من النص ثلاثة أفعال ماضية دون خطأ"],3,"الهدف الإجرائي يحدد سلوكا ملاحظا ومعيارا للنجاح."],
+["تقتضي المقاربة النصية في تدريس العربية:",["دراسة كل مكون على حدة بنصوص مختلفة","جعل النص محورا تنطلق منه مكونات اللغة (قراءة، قواعد، إملاء، تعبير)","الاقتصار على النصوص الشعرية","حذف الإملاء"],1,"النص وحدة منسجمة تُدمج حوله المكونات."],
+["الغاية الأساسية من الإملاء المنقول:",["اختبار الحفظ فقط","تعويض القراءة","تنمية الانتباه البصري وترسيخ صورة الكلمة قبل كتابتها","تقويم التعبير"],2,"ينمي الملاحظة والتمثل البصري للرسم الإملائي."],
+["أي تصحيح أنسب للإملاء الاختباري؟",["يصحح المتعلم أخطاءه بتوجيه مع تصنيفها وتحليلها","يصحح المدرس كل شيء دون إشراك المتعلم","عقاب الأخطاء","عدم التصحيح"],0,"التصحيح الذاتي الموجه يبني الوعي بنوع الخطأ."],
+["أي مما يلي يندرج ضمن الصرف؟",["الفاعل والمفعول","الجملة الاسمية","علامات الترقيم","تصريف الفعل واشتقاق صيغه"],3,"الصرف يدرس بنية الكلمة وصيغها."],
+["أهمية القراءة الصامتة:",["تحسين مخارج الحروف","تعويض القراءة الجهرية","تنمية الفهم والسرعة الذاتية دون ضغط الأداء الصوتي","تسهيل التصحيح"],2,"تركز على بناء المعنى بإيقاع المتعلم."],
+["من مؤشرات الفهم القرائي:",["سرعة القراءة فقط","إعادة صياغة النص واستخلاص الفكرة العامة والاستدلال","سلامة الإعراب","جمال الخط"],1,"الفهم يظهر في الصياغة والاستنتاج لا في الأداء الصوتي."],
+["أنسب نشاط لتنمية التعبير الشفهي:",["مناقشة في وضعية تواصلية (وصف، حوار، سرد) تستدعي التفاعل","ترديد جماعي لنص محفوظ","حل تمارين كتابية","النسخ"],0,"التعبير الشفهي يتطور بالممارسة التفاعلية الهادفة."],
+["من أسباب ضعف الإنتاج الكتابي:",["كثرة القراءة","تنوع الأنشطة","وضوح التعليمات","ضعف الرصيد اللغوي وغياب مراحل التخطيط والمراجعة"],3,"الكتابة عملية تمر بتخطيط وتحرير ومراجعة."],
+["أنسب وسيلة لتمييز الحروف المتشابهة رسما (ب، ت، ث):",["السبورة وحدها","الشرح الشفهي","بطاقات حروف وأنشطة تصنيف تركز على عدد النقط وموضعها","النسخ"],2,"المعالجة بصرية يدوية متدرجة."],
+["من شروط الدعم الفعال:",["تكرار الدرس نفسه","ارتباطه بصعوبات محددة بالتشخيص وبطرائق مغايرة للتدريس الأول","أن يكون عقابا","أن يشمل الجميع بالتساوي دائما"],1,"الدعم ملاءم للتعثر وليس تكرارا."],
+["تقوم مقاربة التدريس وفق المستوى المناسب (TaRL) على:",["تجميع المتعلمين حسب مستوى التعلم لا حسب السن أو القسم في حصص دعم قصيرة","تكرار السنة","اعتماد النقط","إلغاء الدرس"],0,"تستهدف سد الفجوات الأساسية في القراءة والحساب."],
+["ما الذي يتضمنه التخطيط الجيد للدرس؟",["النتائج فقط","حذف الهدف","تحديد الأهداف والمدة والوسائل ومراحل الأنشطة وأساليب التقويم","نسخ الدرس من الكتاب"],2,"التخطيط يربط الهدف بالنشاط والتقويم."],
+["الغاية من شبكة التصحيح بالمعايير:",["ربح الوقت","التنقيط العشوائي","ضبط الانضباط","جعل التصحيح موضوعيا بتحديد معايير ومؤشرات واضحة"],3,"تقلل الذاتية في التقويم."],
+["الكفاية هي:",["حفظ معارف","القدرة على تعبئة موارد (معارف ومهارات ومواقف) لحل وضعية معقدة","إنجاز تمرين","نقطة جيدة"],1,"تظهر الكفاية في وضعية مركبة."],
+["لتنمية الرصيد اللغوي:",["ربط المفردة بسياق وتوظيفها في جمل وحقول دلالية","حفظ قوائم مفردات معزولة","نسخ المعجم","الاكتفاء بالترجمة"],0,"المفردة تُكتسب بالتوظيف في السياق."],
+["كتب متعلم «الولد ذهبوا». ما التفسير الأرجح؟",["صعوبة بصرية","نقص انتباه فقط","خلط في مطابقة الفعل للفاعل وتأثر بالمنطوق","ضعف اليد"],2,"خطأ في المطابقة يستدعي تدريبا نحويا وظيفيا."],
+["يُجرى التقويم التشخيصي:",["في آخر السنة","بعد كل تمرين","للانتقال","في بداية التعلمات لتحديد المكتسبات والتعثرات"],3,"يوجه التخطيط والدعم."],
+["من أسس انتقاء النص القرائي:",["طوله فقط","ملاءمته لمستوى المتعلمين وميولهم وقيمه وثرائه اللغوي","كونه شعرا","صعوبته القصوى"],1,"الانتقاء يراعي المتعلم والمنهاج."],
+["غاية درس المحفوظات:",["تذوق النص وتجويد الأداء وإغناء الرصيد دون حفظ آلي","الحفظ الحرفي","اختبار الذاكرة","العقاب"],0,"المحفوظات نشاط جمالي لغوي."],
+["أنسب أداة للتقويم الإجمالي لنهاية وحدة:",["اختبار الحفظ","سؤال واحد","وضعية مركبة تقيس الكفاية بمعايير مضبوطة","نقط تقديرية"],2,"تقيس توظيف الموارد."],
+["متعلم يتقن القراءة الجهرية لكن فهمه ضعيف. الأنسب:",["مضاعفة القراءة الجهرية","التدرب على استراتيجيات الفهم (توقع، استنتاج، ربط) بأسئلة متدرجة","منعه من القراءة","تغيير النص دائما"],1,"الفهم مهارة مستقلة عن الأداء."],
+["يُنظر إلى الخطأ في التعلم على أنه:",["دليل كسل","وصمة","غير مهم","مصدر معلومات يُستثمر في التشخيص وبناء المعالجة"],3,"الخطأ مؤشر على تمثلات أو عوائق."],
+["ترتبط المقاربة التواصلية في تعليم العربية بـ:",["حفظ النحو","الإعراب","استعمال اللغة وظيفيا في مواقف تواصلية حقيقية","الخط"],2,"اللغة أداة تواصل قبل أن تكون موضوع حفظ."],
+["لتدبير تعدد المستويات داخل القسم:",["التمايز البيداغوجي بتنويع المهام والدعامات والمجموعات","تلقين واحد للجميع","إقصاء الضعاف","التنقيط فقط"],0,"التمايز يستجيب لإيقاعات المتعلمين."],
+["كيف تُدرَّس الألف اللينة في آخر الفعل؟",["تُكتب ياء دائما","بالتمييز بين الألف والياء عبر الاشتقاق وأمثلة متدرجة","لا تُدرَّس","تُحذف"],1,"التمييز يتم بالرجوع إلى الأصل وتعدد الأمثلة."],
+["كيف يُربط بين القراءة والكتابة؟",["لا علاقة بينهما","بإلغاء الإملاء","بالإملاء فقط","بتحويل نص قرائي إلى إنتاج كتابي مماثل (تغيير نهاية، وصف)"],3,"النص القرائي نموذج للإنتاج."],
+["المعيار الأساسي لاختيار أنشطة التعبير:",["قربها من اهتمامات المتعلمين وتحقيقها غرضا تواصليا","طولها","كثرتها","سهولتها"],0,"الدلالة والغرض يحفزان الإنتاج."],
+["وظيفة السندات الديداكتيكية:",["تزيين القسم","تعويض المدرس","دعامات (صور، بطاقات، نصوص) ييسر بناء التعلم وتوجه الأنشطة","التنقيط"],2,"السند يخدم الهدف لا الزينة."],
+["وظيفة التمهيد في درس الإملاء:",["إلغاؤه","استحضار المكتسبات والتنبيه إلى الظواهر الإملائية المستهدفة","كتابة النص","التسميع"],1,"يهيئ المتعلم لمراقبة الكتابة."],
+["أي معالجة تناسب تعثرا محددا في اللغة؟",["إعادة الدرس بالطريقة نفسها","كثرة التمارين","التوبيخ","أنشطة قصيرة متدرجة تعالج خطأ محددا ويُقوَّم أثرها"],3,"المعالجة الموجهة تتبعها متابعة الأثر."],
+["من مظاهر صعوبة الكتابة الخطية:",["جمال الخط","الفهم","اضطراب في اتجاه وحجم الحروف والربط بينها","السرعة"],2,"تظهر في الشكل والاتجاه والربط."],
+["عند تعثر المتعلم في علامات الترقيم:",["تدريب على وظيفة العلامة المعنوية بالقراءة المنغمة ثم توظيفها","حفظ تعريفاتها","حذفها","منعها"],0,"العلامة تؤدي وظيفة في المعنى والتنغيم."]]},
+{n:"Didactique du français",fr:1,q:[
+["En compréhension de l’oral, quelle étape précède l’écoute du support ?",["Les questions de synthèse","L’évaluation sommative","La mise en situation et l’émission d’hypothèses à partir d’indices","La correction collective"],2,"On active les connaissances et on anticipe le sens avant l’écoute."],
+["Dans l’approche communicative, la grammaire est enseignée :",["au service de la communication, à partir de textes et de situations","comme une liste de règles à mémoriser d’abord","hors de tout contexte","uniquement après un an d’apprentissage"],0,"La règle est un outil pour mieux communiquer."],
+["L’approche actionnelle (CECRL) considère l’apprenant comme :",["un récepteur passif","un simple imitateur","un élève évalué seulement","un acteur social qui accomplit des tâches"],3,"La langue sert à agir dans des tâches authentiques."],
+["Un élève confond systématiquement b et d. Quelle démarche est la plus pertinente ?",["Lui faire recopier la lettre","Diagnostiquer puis proposer des activités de discrimination visuelle et kinesthésique","L’écarter de la lecture","Attendre qu’il progresse seul"],1,"Diagnostic puis remédiation ciblée et multisensorielle."],
+["La conscience phonologique est :",["la connaissance de l’orthographe","la mémorisation du lexique","la capacité d’identifier et de manipuler les unités sonores de la langue","la lecture à haute voix"],2,"Elle porte sur syllabes et phonèmes, et prédit la réussite en lecture."],
+["Pour différencier en production écrite, on peut :",["varier supports, aides (banque de mots, grille) et étayage selon les besoins","donner la même consigne à tous","réduire la quantité de travail des plus faibles seulement","regrouper les meilleurs élèves à part"],0,"La différenciation module les parcours, pas les exigences d’apprentissage."],
+["L’évaluation diagnostique en début de séquence sert à :",["classer les élèves","attribuer une note","sanctionner les erreurs","repérer acquis et lacunes pour ajuster l’enseignement"],3,"Elle éclaire le choix des activités à venir."],
+["Une difficulté fréquente du français chez un élève arabophone est :",["l’absence de verbes","les interférences phonétiques (ex. /p/-/b/, /y/-/u/) et orthographiques","l’impossibilité d’apprendre l’écrit","aucune difficulté spécifique"],1,"Les systèmes phonologiques diffèrent et provoquent des interférences."],
+["La méthode mixte d’apprentissage de la lecture associe :",["uniquement la syllabique","la globale seule","le déchiffrage du code et la construction du sens","la copie de textes"],2,"Elle combine décodage et compréhension."],
+["La phase de découverte d’un texte consiste d’abord à :",["lire à voix haute","observer le paratexte (titre, image) pour émettre des hypothèses","corriger les erreurs","noter les élèves"],1,"On anticipe le sens avant de lire."],
+["La progression en spirale consiste à :",["traiter un thème une seule fois","supprimer les révisions","suivre l’ordre alphabétique","revenir sur les notions à des niveaux de complexité croissante"],3,"Les notions sont reprises et enrichies."],
+["Le brouillon en production écrite sert à :",["planifier, rédiger, relire et améliorer","gagner du temps","être noté","recopier un modèle"],0,"Écrire est un processus : planification, mise en texte, révision."],
+["Une grille de relecture permet surtout de :",["sanctionner","copier un modèle","guider l’auto-évaluation et la révision du texte","classer les élèves"],2,"Elle outille l’élève dans la révision."],
+["La dictée préparée sert à :",["piéger les élèves","anticiper les difficultés et mobiliser des stratégies avant l’écriture","attribuer une note","remplacer la lecture"],1,"On analyse d’abord les difficultés orthographiques."],
+["Pour distinguer les homophones a/à, on privilégie :",["la mémorisation de listes","l’ignorance de la différence","la copie répétée","la manipulation (remplacement par « avait ») en contexte"],3,"La manipulation donne un critère fiable."],
+["Pour enseigner un mot nouveau, on recourt surtout à :",["le contexte, le réemploi et les champs lexicaux","une liste à copier","la traduction seule","le dictionnaire seul"],0,"Le sens se construit par l’usage."],
+["La remédiation consiste à :",["répéter le cours","sanctionner","proposer des activités ciblées après identification de la cause de l’erreur","donner une note"],2,"Elle suit le diagnostic de l’erreur."],
+["Un texte injonctif (recette, consigne) a pour but de :",["raconter","faire agir en donnant des instructions","décrire","argumenter"],1,"Il vise à faire faire."],
+["Le schéma narratif comprend :",["une liste","un dialogue","une description","situation initiale, élément déclencheur, péripéties, dénouement, situation finale"],3,"Il organise le récit."],
+["En compréhension de lecture, on varie les questions :",["explicites, implicites et d’interprétation","uniquement de repérage","uniquement de copie","sans questions"],0,"Elles amènent progressivement à l’inférence."],
+["Le niveau A1 du CECRL correspond à :",["une maîtrise complète","un usage professionnel","un utilisateur élémentaire (introductif)","un niveau avancé"],2,"A1 est le niveau de découverte."],
+["L’erreur de l’élève est considérée comme :",["une faute à punir","un indice du processus d’apprentissage","un manque d’effort","un fait sans intérêt"],1,"Elle informe sur les représentations."],
+["Un jeu de rôle sert à :",["copier","mémoriser","lire","développer la production orale spontanée en situation"],3,"Il met l’élève en situation de communication."],
+["Le repérage en lecture consiste à :",["retrouver une information précise dans le texte","résumer","juger","imaginer la suite"],0,"C’est le niveau le plus simple de compréhension."],
+["La segmentation syllabique (ma-ra-con) sert à :",["l’orthographe seule","la dictée","développer la conscience phonologique et le décodage","la grammaire"],2,"Elle aide à manipuler les unités sonores."],
+["Pour enseigner la conjugaison, on privilégie :",["la mémorisation de tableaux","l’observation, la manipulation de textes puis la systématisation","la copie","la récitation"],1,"La règle se construit à partir de régularités observées."],
+["Le rôle de l’oral dans l’apprentissage de l’écrit est :",["accessoire","inutile","à travailler après l’écrit","une préparation indispensable à l’écrit"],3,"L’oral fonde le vocabulaire et la syntaxe."],
+["Un phonème est :",["la plus petite unité sonore ; le graphème est ce qui la transcrit","une lettre","une syllabe écrite","un mot"],0,"Phonème = son ; graphème = lettre(s)."],
+["L’évaluation formative vise à :",["remplir le bulletin","classer","réguler l’apprentissage en cours","certifier"],2,"Elle sert à ajuster l’enseignement."],
+["La fluence en lecture désigne :",["la vitesse seule","une lecture précise, rapide et expressive qui soutient la compréhension","la lecture murmurée","le volume de la voix"],1,"Elle libère des ressources pour comprendre."],
+["Pour un élève arabophone, on peut :",["interdire l’arabe","ignorer ses acquis","comparer systématiquement","s’appuyer sur sa langue première comme levier tout en multipliant les situations de communication en français"],3,"Les passerelles entre langues favorisent l’apprentissage."],
+["La reformulation permet à l’élève de :",["dire autrement pour montrer sa compréhension","copier","répéter mot à mot","mémoriser"],0,"Elle prouve la compréhension."],
+["Une séquence pédagogique est :",["une leçon isolée","une évaluation","un ensemble de séances autour d’un objectif et d’une production finale","un devoir"],2,"Elle assure la cohérence des apprentissages."],
+["L’étayage de l’enseignant est :",["l’absence d’aide","un soutien adapté, retiré progressivement","la correction","la sanction"],1,"Il accompagne vers l’autonomie."],
+["Une consigne efficace est :",["longue","implicite","à plusieurs tâches","claire, courte, une tâche à la fois et reformulable"],3,"Elle évite les malentendus."],
+["Classer les erreurs (phonétiques, lexicales, grammaticales) permet de :",["cibler la remédiation","toutes les traiter pareil","noter","les ignorer"],0,"La typologie oriente le remède."],
+["Un texte descriptif s’organise selon :",["l’ordre chronologique","une argumentation","un ordre de description et un vocabulaire des qualités","des instructions"],2,"Il suit un plan (du général au détail, spatial)."],
+["La lecture offerte par l’enseignant :",["est inutile","offre un modèle expressif et nourrit le vocabulaire et l’imaginaire","est une punition","sert à noter"],1,"Elle donne accès à des textes plus complexes."],
+["Un élève lit couramment mais ne comprend pas. On travaille :",["la vitesse","le volume","la copie","des stratégies de compréhension (images mentales, questions, reformulation)"],3,"Décoder n’est pas comprendre."],
+["L’autoévaluation développe :",["l’autonomie et la métacognition","le classement","la note","la dépendance"],0,"L’élève apprend à analyser ses productions."]]},
+{n:"ديداكتيك الرياضيات",fr:0,q:[
+["ما الطريق الأنسب لبناء مفهوم العدد لدى متعلمي السنوات الأولى؟",["حفظ العدّ شفهيا فقط","كتابة الأرقام بشكل متكرر","إجراء العمليات مباشرة","المناولة بأشياء ملموسة ثم تمثيلات شبه ملموسة ثم الترميز"],3,"التدرج من المحسوس إلى المجرد يؤسس المفهوم."],
+["كتب متعلم: 3/4 + 1/4 = 4/8. ماذا يكشف هذا الخطأ؟",["مجرد سهو","تمثل خاطئ يعامل الكسر كعددين صحيحين منفصلين","ضعف في الحفظ","قلة التركيز"],1,"التمثل الخاطئ للكسر يجعله يجمع البسطين والمقامين."],
+["العائق الديداكتيكي هو:",["معرفة سابقة ناجعة في مجال، لكنها تقاوم وتُنتج الخطأ في مجال جديد","نقص الانتباه","غياب الوسائل","تأخر دراسي"],0,"مثال: الضرب يكبّر دائما، وهو غير صحيح مع الأعداد العشرية الأصغر من 1."],
+["الوضعية المشكلة هي:",["تمرين تطبيقي مباشر","تذكير بصيغة رياضية","مهمة تضع المتعلم أمام عقبة يتجاوزها بتعبئة موارده وبناء معرفة جديدة","إملاء أعداد"],2,"تقوم على التحدي المعرفي وبناء التعلم."],
+["ما الترتيب الأنسب لمراحل درس الرياضيات؟",["تقديم القاعدة ثم التمرين ثم البحث","تمرين ثم قاعدة","تقويم ثم تمهيد فقط","بحث، تبادل ومناقشة الحلول، مأسسة المعرفة، ثم تدريب وتوظيف"],3,"يُبنى التعلم بالبحث ثم تُقنَّن المعرفة وتُرسَّخ."],
+["تكمن أهمية المناولة في:",["تعويض المدرس","تمكين المتعلم من بناء المفهوم عبر التجريب قبل التجريد","اللعب فقط","ربح الوقت"],1,"المناولة جسر نحو الترميز والتجريد."],
+["وجد متعلم أن 0,5 > 0,25 لأن 25 > 5. ما مصدر الخطأ؟",["ضعف الحفظ","عدم إتقان المقارنة بين الأعداد الصحيحة","معاملة الجزء العشري كعدد صحيح مستقل","ضعف في الهندسة"],2,"يعالج الجزء العشري كعدد صحيح مستقل عن الفاصلة."],
+["ما أنسب بداية لتدريس مفهوم المساحة؟",["مقارنة سطوح بالتراكب والتغطية بوحدات اعتباطية ثم الانتقال للوحدات المعيارية","تقديم صيغة المساحة مباشرة","حفظ جدول الوحدات","حل تمارين مسائل جاهزة"],0,"بناء المفهوم يسبق الصيغة والوحدات المعيارية."]]},
+{n:"ديداكتيك النشاط العلمي",fr:0,q:[
+["ما أول مرحلة في النهج الاستقصائي؟",["الاستنتاج","التقويم","وضعية انطلاق تثير التساؤل وتستحضر تمثلات المتعلمين","عرض النتائج"],2,"الانطلاق من إشكال يحفز البحث."],
+["الفرضية العلمية هي:",["نتيجة نهائية","ملاحظة عشوائية","معلومة من الكتاب","جواب مؤقت قابل للاختبار تجريبيا"],3,"تُصاغ لتُختبر بالتجريب."],
+["كيف يُتعامل مع تمثلات المتعلمين في الأنشطة العلمية؟",["تُحذف مباشرة","تُستثمر وتُواجَه بالتجربة وقد تُشكل عائقا","تُهمل","تُصحح بالحفظ"],1,"تنطلق منها وضعيات التعلم لتفكيكها وبناء المفهوم."],
+["ما الشرط الأساسي لتجربة صالحة؟",["تغيير عامل واحد مع إبقاء باقي العوامل ثابتة","تغيير كل العوامل معا","الاكتفاء بتجربة واحدة","الاكتفاء بالملاحظة"],0,"التحكم في المتغيرات أساس صلاحية الاستنتاج."],
+["لدراسة تأثير الماء في إنبات البذور، يُقترح:",["زرع بذرة واحدة","تغيير الماء والضوء والحرارة معا","الاكتفاء بقراءة النص","زرع بذور متماثلة في وسطين يختلفان في الماء فقط"],3,"يتغير عامل واحد مع ثبات الباقي."],
+["يعتقد متعلم أن الشمس تدور حول الأرض فتنتج الليل والنهار. ما الأنسب؟",["تصحيحه شفهيا فقط","تجاهل تصوره","استعمال نموذج (كرة ومصباح) لتجريب الحركة ومقارنتها بتصوره","طلب حفظ المعلومة"],2,"النمذجة تمكّنه من مواجهة تمثله وتعديله."],
+["أنسب وسيلة لتقويم المهارة التجريبية:",["اختبار حفظ","وضعية مهمة تتطلب تصميم تجربة وتفسير نتائجها","نسخ الدرس","ملء جدول فقط"],1,"تقاس المهارة عبر أداء حقيقي لا عبر الاستظهار."],
+["تفيد التربية على الصحة في المدرسة أساسا:",["ترسيخ سلوك صحي (كغسل اليدين) عبر وضعيات وممارسة، لا مجرد حفظ معلومات","حفظ أسماء الأعضاء","الامتحان فقط","نسخ الرسوم"],0,"الغاية تغيير السلوك وبناء الكفايات."]]}
+];
+let cur=0;const st=S.map(s=>s.q.map(()=>null));
+function render(){
+ document.getElementById("tabs").innerHTML=S.map((s,i)=>`<button class="${i==cur?"on":""}" data-t="${i}">${i+1}. ${s.n}</button>`).join("");
+ const s=S[cur],a=st[cur],d=a.filter(x=>x!==null).length,ok=a.filter((x,i)=>x===s.q[i][2]).length;
+ document.getElementById("prog").textContent=`أجبتَ عن ${d} من ${s.q.length}`;
+ document.getElementById("score").textContent=`النتيجة: ${ok}`;
+ document.getElementById("list").innerHTML=s.q.map((q,i)=>`<div class="q ${s.fr?"fr":""}"><p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>{let c="";if(a[i]!==null){if(j==q[2])c="ok";else if(j==a[i])c="ko"}return `<button class="o ${c}" data-i="${i}" data-j="${j}">${L[j]}) ${o}</button>`}).join("")+(a[i]!==null?`<div class="e">${q[3]}</div>`:"")+`</div>`).join("");
+ renderAns();
+}
+function pick(i,j){if(st[cur][i]===null){st[cur][i]=j;render()}}
+function resetSec(){st[cur]=S[cur].q.map(()=>null);render()}
+function toggleAns(){const e=document.getElementById("ans");e.hidden=!e.hidden}
+function renderAns(){document.getElementById("ans").innerHTML=`<table><tr><th>السؤال</th><th>الجواب</th></tr>`+S[cur].q.map((q,i)=>`<tr><td>${i+1}</td><td>${L[q[2]]}</td></tr>`).join("")+`</table>`}
+document.getElementById("b1").addEventListener("click",toggleAns);
+document.getElementById("b2").addEventListener("click",resetSec);
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){cur=+b.dataset.t;render()}});
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)pick(+b.dataset.i,+b.dataset.j)});
+render();
+</script></body></html>
